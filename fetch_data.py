@@ -24,7 +24,7 @@ SENSOR_MAPPING = {
     }
 }
 
-## データ単一取得関数
+## データ取得関数
 def fetch_temperature_data(after_id):
     print("🟡 API接続中...")
     try:
@@ -36,8 +36,6 @@ def fetch_temperature_data(after_id):
             },
             timeout=10 # 10秒以内に応答がなければタイムアウト
         )
-        print("🟡 Request URL:", response.url)
-        print("🟡 Status Code:", response.status_code)
         response.raise_for_status() # 成功したか確認
         data = response.json()
         if data is None:
@@ -49,7 +47,7 @@ def fetch_temperature_data(after_id):
         print("🔴 API接続エラー:", e)
         return None
 
-## データ全取得関数
+## データ全取得
 def fetch_all_temperature_data(after_id):
     all_data = []
     while True:
@@ -66,9 +64,7 @@ def fetch_all_temperature_data(after_id):
 
 ## データ変換関数
 def convert_data(data):
-
     records = {}
-
     for item in data:
         data_id = item["id"]
         sensor_name = item["sensor"]
@@ -87,8 +83,6 @@ def convert_data(data):
             }
         records[timestamp][column] = item["value"]
         records[timestamp][id_column] = data_id
-
-
     df = pd.DataFrame(records.values()) #DataFrame型に変換
     if df.empty:
         print("🔴 有効なセンサーデータがありません")
