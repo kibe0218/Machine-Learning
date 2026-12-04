@@ -1,28 +1,12 @@
+from src.config import DATA_DIR, STATE_FILE
 import requests
 import pandas as pd
 from pathlib import Path
 import json
 
-BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
-STATE_FILE = DATA_DIR / "last_id.json"
-
-DATA_DIR.mkdir(exist_ok=True)
-
-API_URL = "http://localhost:8080/api/v2"
+API_URL = "http://192.168.10.114:8080/api/v2"
 
 LIMIT = 10000
-
-SENSOR_MAPPING = {
-    "thermistor_outside": {
-        "value": "outside_temp", 
-        "id": "outside_id"
-    },
-    "thermistor_inside": {
-        "value": "inside_temp",
-        "id": "inside_id"
-    }
-}
 
 ## データ取得関数
 def fetch_temperature_data(after_id):
@@ -60,6 +44,7 @@ def fetch_all_temperature_data(after_id):
         after_id = max(item["id"] for item in data)
         if len(data) < LIMIT:
             break
+        break
     return all_data
 
 ## データ変換関数

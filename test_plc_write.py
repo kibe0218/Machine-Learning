@@ -26,15 +26,18 @@ def log(message):
     now = datetime.now().astimezone().isoformat(timespec="seconds")
     print(f"🟡 [{now}] {message}")
 
-
 # 📡 指定バイト数を受信
 def recv_exact(sock, size):
     data = b""
+
     while len(data) < size:
         chunk = sock.recv(size - len(data))
+
         if not chunk:
             raise ConnectionError("PLCとの接続が切断されました")
+
         data += chunk
+
     return data
 
 # 📡 EtherNet/IPヘッダー作成
@@ -49,19 +52,21 @@ def make_header(command, payload, session=0):
         0
     ) + payload
 
-
 # 📡 EtherNet/IP応答受信
 def receive_packet(sock):
     header = recv_exact(sock, 24)
+
     command, length, session, status, context, options = \
         struct.unpack("<HHII8sI", header)
+
     payload = recv_exact(sock, length) if length else b""
+
     if status != 0:
         raise RuntimeError(
             f"EtherNet/IP status: 0x{status:08X}"
         )
-    return command, session, payload
 
+    return command, session, payload
 
 # 📦 CIP応答からデータを取り出す
 def extract_cip(payload):
@@ -79,11 +84,10 @@ def extract_cip(payload):
         item_data = payload[offset:offset + item_length]
         offset += item_length
 
-        if item_type == 0x00B2: 
+        if item_type == 0x00B2:
             return item_data
 
     raise RuntimeError("CIP応答データが見つかりません")
-
 
 # 🧾 CIP応答確認
 def check_cip_response(data, expected_service):
@@ -91,15 +95,19 @@ def check_cip_response(data, expected_service):
         raise RuntimeError(
             f"CIP応答が短すぎます: {data.hex()}"
         )
+
     service = data[0]
     general_status = data[2]
     additional_length = data[3]
+
     if service != expected_service:
         raise RuntimeError(
             f"サービスコード不一致: 0x{service:02X}"
         )
+
     if general_status != 0:
         additional = data[4:4 + additional_length * 2]
+
         raise RuntimeError(
             f"CIPエラー: status=0x{general_status:02X}, "
             f"additional={additional.hex()}"
@@ -119,7 +127,6 @@ def make_variable_path(name):
 
     return path
 
-
 # 📤 CIP送信
 def send_cip(sock, session, cip_request):
     payload = (
@@ -136,7 +143,6 @@ def send_cip(sock, session, cip_request):
 
     return extract_cip(response)
 
-
 # 🔑 PLCセッション登録
 def register_session(sock):
     register_data = struct.pack("<HH", 1, 0)
@@ -151,7 +157,6 @@ def register_session(sock):
     log(f"セッション登録成功: {session}")
 
     return session
-
 
 # ✏️ PLCに設定温度を書き込む
 def write_temperature(sock, session, temperature):
@@ -170,7 +175,6 @@ def write_temperature(sock, session, temperature):
     check_cip_response(response, 0xCD)
 
     log(f"書き込み成功: {temperature:.1f}℃")
-
 
 # 📖 PLCから設定温度を読み戻す
 def read_temperature(sock, session):
@@ -201,7 +205,6 @@ def read_temperature(sock, session):
         "<f", response, value_offset
     )[0]
 
-
 # 📝 CSVログ保存
 def save_log(temperature, readback):
     file_exists = LOG_FILE.exists()
@@ -227,7 +230,6 @@ def save_log(temperature, readback):
             readback
         ])
 
-
 # 🌡️ 次の設定温度を決定
 def get_next_temperature(current, direction):
     next_temp = current + direction * TEMP_STEP
@@ -240,15 +242,13 @@ def get_next_temperature(current, direction):
 
     return next_temp, direction
 
+# 🔌 温度設定ごとにPLCへ新規接続する
+# 🔌 温度設定ごとにPLCへ新規接続する
+def set_temperature_with_new_connection(target_temp):
 
-# 🚀 メイン処理
-def main():
-    current_temp = MIN_TEMP - TEMP_STEP
-    direction = 1
+    log(f"PLC新規接続開始: {target_temp:.1f}℃")
 
-    log("PLC温度スケジューラー起動")
-    log(f"温度範囲: {MIN_TEMP}℃ ～ {MAX_TEMP}℃")
-    log(f"変更間隔: {INTERVAL_SECONDS}秒")
+    session = 0
 
     with socket.create_connection(
         (PLC_IP, PLC_PORT),
@@ -257,104 +257,114 @@ def main():
 
         sock.settimeout(5)
 
-        session = 0
-
         try:
             # 🔑 セッション登録
+            log("🟡 STEP 1: セッション登録開始")
+
             session = register_session(sock)
 
-            # 🌡️ 起動時は13℃に設定
-            write_temperature(sock, session, current_temp)
+            log(f"🟢 STEP 1: セッション登録成功 session={session}")
+
+            # ✏️ 温度書き込み
+            log("🟡 STEP 2: 温度書き込み開始")
+
+            write_temperature(sock, session, target_temp)
+
+            log("🟢 STEP 2: 温度書き込み成功")
+
+            # 📖 温度読み戻し
+            log("🟡 STEP 3: 温度読み戻し開始")
 
             actual = read_temperature(sock, session)
 
+            log(f"🟢 STEP 3: 温度読み戻し成功 actual={actual}")
+
+            # 🔍 値の検証
+            log("🟡 STEP 4: 温度検証開始")
+
             if not math.isclose(
-                actual, current_temp, rel_tol=0, abs_tol=0.001
+                actual,
+                target_temp,
+                rel_tol=0,
+                abs_tol=0.001
             ):
                 raise RuntimeError(
-                    f"読み戻し値が一致しません: {actual}"
+                    f"読み戻し不一致: 予定={target_temp}, 実際={actual}"
                 )
 
-            save_log(current_temp, actual)
+            save_log(target_temp, actual)
 
-            log(f"初期設定確認完了: {actual:.1f}℃")
+            log("🟢 温度設定処理完了")
 
-            # ⏰ 毎時00分に変更する
-            while True:
-
-                # 🕒 現在時刻を取得
-                now = datetime.now().astimezone()
-
-                # 🕒 次の00分を計算
-                next_time = (
-                    now.replace(minute=0, second=0, microsecond=0)
-                    + timedelta(hours=1)
-                )
-
-                # ⏳ 次の変更時刻まで待機
-                remaining = (next_time - now).total_seconds()
-
-                log(f"次回変更予定: {next_time.isoformat()}")
-                time.sleep(remaining)
-
-                # 🌡️ ここから温度変更処理
-
-                # 🌡️ 次の温度を計算
-                current_temp, direction = get_next_temperature(
-                    current_temp,
-                    direction
-                )
-
-                # ✏️ PLCへ書き込み
-                write_temperature(
-                    sock,
-                    session,
-                    current_temp
-                )
-
-                # 📖 書き込み結果を確認
-                actual = read_temperature(sock, session)
-
-                if not math.isclose(
-                    actual,
-                    current_temp,
-                    rel_tol=0,
-                    abs_tol=0.001
-                ):
-                    raise RuntimeError(
-                        f"読み戻し不一致: "
-                        f"予定={current_temp}, 実際={actual}"
-                    )
-
-                save_log(current_temp, actual)
-
-                log(
-                    f"設定変更確認完了: {actual:.1f}℃"
-                )
-
-                # ⏱️ 次回予定を更新
-                next_time += INTERVAL_SECONDS
-
-                # 🛑 処理が遅れていた場合は連続書き込みを防ぐ
-                if next_time <= time.monotonic():
-                    log("予定時刻を超過したため、次回時刻を再設定")
-                    next_time = (
-                        time.monotonic() + INTERVAL_SECONDS
-                    )
+            return actual
 
         finally:
             # 🔒 セッション解除
             if session:
                 try:
+                    log("🟡 STEP 5: セッション解除開始")
+
                     sock.sendall(
                         make_header(0x0066, b"", session)
                     )
-                    log("セッション解除")
-                except Exception:
-                    log("セッション解除に失敗しました")
 
+                    log("🟢 STEP 5: セッション解除送信成功")
 
-if __name__ == "__main__":    
+                except OSError as e:
+                    log(f"🔴 STEP 5: セッション解除失敗: {repr(e)}")
+
+# 🚀 メイン処理
+def main():
+
+    # 🌡️ 初期温度は最低温度より1℃低くする
+    current_temp = MIN_TEMP - TEMP_STEP
+    direction = 1
+
+    log("PLC温度スケジューラー起動")
+    log(f"温度範囲: {MIN_TEMP}℃ ～ {MAX_TEMP}℃")
+    log(f"初期温度: {current_temp}℃")
+    log(f"変更間隔: {INTERVAL_SECONDS}秒")
+
+    # 🌡️ 起動時の温度設定
+    set_temperature_with_new_connection(current_temp)
+
+    log("初期設定確認完了")
+
+    # ⏰ 毎時00分に温度変更
+    while True:
+
+        # 🕒 現在時刻を取得
+        now = datetime.now().astimezone()
+
+        # 🕒 次の00分を計算
+        next_time = (
+            now.replace(
+                minute=0,
+                second=0,
+                microsecond=0
+            )
+            + timedelta(hours=1)
+        )
+
+        # ⏳ 次回変更までの待機時間
+        remaining = (next_time - now).total_seconds()
+
+        log(f"次回変更予定: {next_time.isoformat()}")
+        log(f"待機時間: {remaining:.1f}秒")
+
+        time.sleep(remaining)
+
+        # 🌡️ 次の温度を計算
+        current_temp, direction = get_next_temperature(
+            current_temp,
+            direction
+        )
+
+        log(f"次回設定温度: {current_temp:.1f}℃")
+        # 🔌 新規接続して温度変更
+        set_temperature_with_new_connection(current_temp)
+
+if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
