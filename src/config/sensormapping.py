@@ -1,3 +1,4 @@
+# センサ配置
 SENSOR_MAPPING = {
     "thermistor_outside": {
         "value": "outside_temp", 
