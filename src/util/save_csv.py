@@ -1,4 +1,4 @@
-from src.config.config import DATA_DIR
+from src.config.paths import DATA_DIR
 
 def save_csv(df, path, mode):
     csv_path = DATA_DIR / path
