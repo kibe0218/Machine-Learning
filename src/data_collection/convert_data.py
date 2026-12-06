@@ -1,4 +1,5 @@
 import json
+import pandas as pd
 from src.config.sensor_mapping import SENSOR_MAPPING
 
 ## データ変換関数
