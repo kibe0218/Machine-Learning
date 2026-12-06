@@ -11,4 +11,3 @@ MODEL_DIR = BASE_DIR /  "model"
 STATE_FILE = DATA_DIR / "last_id.json"
 
 # model
-
