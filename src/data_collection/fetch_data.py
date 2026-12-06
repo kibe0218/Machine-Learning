@@ -20,8 +20,7 @@ def fetch_data(start_time, end_time):
         data = response.json()
         if data is None:
             data = []
-        else:
-            data = response.json()
+
         print(f"🟢 {len(data)}件取得")
         return data
 
