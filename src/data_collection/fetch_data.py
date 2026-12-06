@@ -17,6 +17,7 @@ def fetch_data(start_time, end_time):
         )
         response.raise_for_status()
 
+        data = response.json()
         if data is None:
             data = []
         else:
