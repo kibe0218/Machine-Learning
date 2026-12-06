@@ -1,7 +1,7 @@
 import requests
 import pandas as pd
 
-API_URL = "http://192.168.10.114:8080/api/v2"
+from src.config.URL import API_URL
 
 ## 🌡️ 温度データ取得
 def fetch_data(start_time, end_time):
