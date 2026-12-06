@@ -3,12 +3,12 @@ import pandas as pd
 
 from src.config.URL import API_URL
 
-## 🌡️ 温度データ取得
-def fetch_data(start_time, end_time):
+## jsonデータを返す
+def fetch_data(start_time, end_time, url):
     print("🟡 API接続中...")
     try:
         response = requests.get(
-            API_URL,
+            url,
             params={
                 "start_time": start_time,
                 "end_time": end_time

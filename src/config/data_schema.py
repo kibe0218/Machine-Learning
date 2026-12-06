@@ -1,3 +1,10 @@
+# 求められている情報
+REQUIRED_COLUMN = [
+    "timestamp",
+    "outside_temp",
+    "inside_temp"
+]
+
 # センサ配置
 SENSOR_MAPPING = {
     "thermistor_outside": {
