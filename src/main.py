@@ -1,11 +1,11 @@
 from src.data_collection.main import main as fetch_main
 from src.data_processing.main import main as process_main
 from src.feature_engineering.main import main as feature_main
+from src.config.data_range import START_TIME, END_TIME
 
 SAVE_FILE = "features_data.csv"
 
-START_TIME = "2026-12-06T19:00:00+09:00"
-END_TIME = "2026-12-06T20:00:00+09:00"
+
 
 def main():
 
