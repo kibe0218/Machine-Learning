@@ -1,5 +1,6 @@
 from pathlib import Path
 
+
 # ルートディレクトリ
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 

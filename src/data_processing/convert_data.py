@@ -1,6 +1,7 @@
 import json
 import pandas as pd
 
+
 ## jsonデータをDataFrameに変換する
 def convert_data(data, sensor_mapping):
 

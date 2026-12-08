@@ -1,4 +1,5 @@
 import pandas as pd
+from src.config.paths import  DATA_DIR, MODEL_DIR
 import numpy as np
 import joblib
 

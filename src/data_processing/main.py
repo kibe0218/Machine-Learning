@@ -1,9 +1,10 @@
+from src.config.data_schema import REQUIRED_COLUMN,SENSOR_MAPPING
+from src.util.save_csv import save_csv
 from src.data_processing.convert_data import convert_data
 from src.data_processing.clean_data import clean_data
-from src.util.save_csv import save_csv
-from src.config.data_schema import REQUIRED_COLUMN,SENSOR_MAPPING
 
 SAVE_FILE = "temperature_data.csv"
+
 
 # jsonデータをDataFrameに変換し、欠損値を削除してCSVに保存する
 def main(data):

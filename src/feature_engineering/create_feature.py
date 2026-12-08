@@ -1,18 +1,14 @@
 import pandas as pd
 
-from src.feature_engineering.feature_config import (
-    RESAMPLE_INTERVAL,
-    FEATURE_CONFIG,
-)
 
-def create_feature(df):
+def create_feature(df, resample_interval, feature_config):
 
     print("🟡 特徴量を作成中...")
 
     # 🌡️ 10秒間隔で温度データを平均化
     df = (
         df.set_index("timestamp")
-        .resample(RESAMPLE_INTERVAL)
+        .resample(resample_interval)
         .agg({
             "outside_temp": "mean",
             "inside_temp": "mean"
@@ -24,12 +20,12 @@ def create_feature(df):
     print(f"🟢 10秒間隔の平均化後のデータ件数: {len(df)}件")
 
     # 📊 設定された計算関数を順番に実行
-    for feature_name, calculation in FEATURE_CONFIG.items():
+    for feature_name, calculation in feature_config.items():
         df[feature_name] = calculation(df)
 
     # 🧹 欠損値のあるデータを削除
     feature_columns = [
-        name for name in FEATURE_CONFIG
+        name for name in feature_config
         if name != "elapsed_seconds"
     ]
 

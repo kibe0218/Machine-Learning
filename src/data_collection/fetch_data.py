@@ -1,7 +1,6 @@
 import requests
 import pandas as pd
 
-from src.config.URL import API_URL
 
 ## jsonデータを返す
 def fetch_data(start_time, end_time, url):

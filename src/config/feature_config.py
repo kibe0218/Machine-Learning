@@ -1,5 +1,6 @@
 import pandas as pd
 
+
 RESAMPLE_INTERVAL = "10s"
 
 ELAPSED_SECONDS = pd.Timedelta(RESAMPLE_INTERVAL).total_seconds()

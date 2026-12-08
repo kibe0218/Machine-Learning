@@ -1,5 +1,6 @@
 import pandas as pd
 
+
 def clean_data(df, required_column):
 
     print("🟡 データを整理中...")
