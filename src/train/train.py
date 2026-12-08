@@ -4,7 +4,6 @@ import joblib
 
 from pathlib import Path
 
-
 # 📁 ファイルの場所
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -18,7 +17,6 @@ OUTPUT_FILE = BASE_DIR / "data" / "prediction_results.csv"
 
 
 # 🕒 判定対象期間（日本時間）
-# Pゲイン0.5に変更した後の15分間
 START_TIME = pd.Timestamp(
     "2026-11-12 16:45:00",
     tz="Asia/Tokyo"
