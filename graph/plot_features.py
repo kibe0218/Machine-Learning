@@ -6,7 +6,7 @@ from pathlib import Path
 
 # 📁 CSVファイルの場所
 BASE_DIR = Path(__file__).resolve().parent.parent
-CSV_PATH = BASE_DIR / "data" / "features_data.csv"
+CSV_PATH = BASE_DIR / "data" / "feature_data.csv"
 
 # 📊 CSV読み込み
 df = pd.read_csv(CSV_PATH)
