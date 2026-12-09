@@ -1,7 +1,7 @@
 from src.feature_engineering.create_feature import create_feature
-from project.src.util.save import save_csv
+from src.util.save import save_csv
 
-from project.src.config.feature_config import (RESAMPLE_INTERVAL, FEATURE_CONFIG)
+from src.config.feature_config import (RESAMPLE_INTERVAL, FEATURE_CONFIG)
 
 SAVE_FILE = "feature_data.csv"
 

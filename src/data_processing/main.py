@@ -1,5 +1,5 @@
 from src.config.data_schema import REQUIRED_COLUMN,SENSOR_MAPPING
-from project.src.util.save import save_csv
+from src.util.save import save_csv
 from src.data_processing.convert_data import convert_data
 from src.data_processing.clean_data import clean_data
 
