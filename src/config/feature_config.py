@@ -31,3 +31,5 @@ FEATURE_CONFIG = {
     "inside_std_30m": lambda df: df["inside_temp"].rolling(window=180).std(),
     "inside_std_60m": lambda df: df["inside_temp"].rolling(window=360).std(),
 }
+
+FEATURE_COLUMNS = list(FEATURE_CONFIG.keys())

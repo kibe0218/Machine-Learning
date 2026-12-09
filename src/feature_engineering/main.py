@@ -1,9 +1,9 @@
 from src.feature_engineering.create_feature import create_feature
-from src.util.save_csv import save_csv
+from project.src.util.save import save_csv
 
 from project.src.config.feature_config import (RESAMPLE_INTERVAL, FEATURE_CONFIG)
 
-SAVE_FILE = "features_data.csv"
+SAVE_FILE = "feature_data.csv"
 
 def main(df):
 
