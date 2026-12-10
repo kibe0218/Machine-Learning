@@ -12,7 +12,6 @@ data/
 
 # 🤖 学習済みモデル
 model/
-models/
 
 # 🖥️ OS・エディタ
 .DS_Store
