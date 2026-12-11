@@ -3,8 +3,6 @@ import pandas as pd
 
 def create_feature(df, resample_interval, feature_config):
 
-    print("🟡 特徴量を作成中...")
-
     # 🌡️ 10秒間隔で温度データを平均化
     df = (
         df.set_index("timestamp")
@@ -17,7 +15,7 @@ def create_feature(df, resample_interval, feature_config):
         .reset_index()
     )
 
-    print(f"🟢 10秒間隔の平均化後のデータ件数: {len(df)}件")
+    print(f"🟢 10秒平均データ件数: {len(df)}件")
 
     # 📊 設定された計算関数を順番に実行
     for feature_name, calculation in feature_config.items():
@@ -34,7 +32,6 @@ def create_feature(df, resample_interval, feature_config):
 
     removed_count = before_count - len(df)
 
-    print(f"🟡 特徴量を計算できなかったデータの削除件数: {removed_count}件")
-    print(f"🟢 特徴量の作成完了後のデータ件数: {len(df)}件")
+    print(f"🟢 特徴量計算不可: {removed_count}件")
 
     return df

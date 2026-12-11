@@ -10,7 +10,7 @@ def main(start_time, end_time):
         print("🔴 データ取得に失敗しました")
         return
     elif len(data) == 0:
-        print("🟡 新しいデーターはありません")
+        print("🔴 新しいデーターはありません")
         return
 
     return data

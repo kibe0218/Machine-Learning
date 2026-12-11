@@ -4,7 +4,6 @@ import pandas as pd
 
 ## jsonデータを返す
 def fetch_data(start_time, end_time, url):
-    print("🟡 API接続中...")
     try:
         response = requests.get(
             url,
@@ -20,7 +19,6 @@ def fetch_data(start_time, end_time, url):
         if data is None:
             data = []
 
-        print(f"🟢 {len(data)}件取得")
         return data
 
     except requests.exceptions.RequestException as e:

@@ -1,5 +1,4 @@
 from src.config.data_schema import REQUIRED_COLUMN,SENSOR_MAPPING
-from src.util.save import save_csv
 from src.data_processing.convert_data import convert_data
 from src.data_processing.clean_data import clean_data
 
@@ -11,12 +10,11 @@ def main(data):
 
     df = convert_data(data, SENSOR_MAPPING)
     if df.empty:
+        print("🔴 データ加工に失敗しました")
         return
     
     df = clean_data(df, REQUIRED_COLUMN)
 
-    save_csv(df, SAVE_FILE, "w")
-    
     return df
 
 

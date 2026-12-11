@@ -2,7 +2,6 @@ import numpy as np
 
 def predict_data(df, feature_columns, model, scaler):
 
-    print("\n🟡 異常検知を実行中...")
     X_scaled = scaler.transform(df[feature_columns]) #標準化
     predictions = model.predict(X_scaled) #判定
     scores = model.decision_function(X_scaled)  #判定スコアの計算
@@ -13,6 +12,5 @@ def predict_data(df, feature_columns, model, scaler):
         "異常"
     )
     df["decision_score"] = scores
-    print("🟢 異常検知完了")
 
     return df

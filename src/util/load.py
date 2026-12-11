@@ -7,7 +7,7 @@ def load_csv(path):
 
     csv_path = DATA_DIR / path
     if not csv_path.exists():
-        raise FileNotFoundError(f"読み込むファイルが見つかりません: {csv_path}")
+        raise FileNotFoundError(f"🔴 読み込むファイルが見つかりません: {csv_path}")
 
     df = pd.read_csv(csv_path)
     return df

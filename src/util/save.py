@@ -12,9 +12,8 @@ def save_csv(df, path, mode):
             header=(mode == "w" or not data_path.exists()),
             index=False
         )
-        print("🟢 CSVへの保存が完了しました")
     else:
-        print("🟡 保存するデータがありません")
+        print("🔴 保存するデータがありません")
 
 def save_joblib(model, model_file, scaler, scaler_file):
     model_path = MODEL_DIR / model_file
@@ -22,6 +21,5 @@ def save_joblib(model, model_file, scaler, scaler_file):
 
     joblib.dump(model, model_path)
     joblib.dump(scaler, scaler_path)
-    print("🟢 Joblibファイルへの保存が完了しました")
 
 
