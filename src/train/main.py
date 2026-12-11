@@ -1,5 +1,3 @@
-from project.src.Inference.predict import predict_data
-from src.util.save import save_joblib
 from src.train.train_model import train_model
 
 MODEL_FILE = "model.joblib"

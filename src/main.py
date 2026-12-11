@@ -16,10 +16,10 @@ RESULT_FILE = "result_data.csv"
 
 
 
-def main():
+def main(start_time, end_time, resample_interval):
 
     # データ収集
-    data = fetch_main(START_TIME, END_TIME)
+    data = fetch_main(start_time, end_time)
     lap_time("データ収集")
 
     # データ前処理
@@ -28,7 +28,7 @@ def main():
     lap_time("データ前処理")
 
     # 特徴量作成
-    df = feature_main(df, RESAMPLE_INTERVAL, FEATURE_CONFIG)
+    df = feature_main(df, resample_interval, FEATURE_CONFIG)
     save_csv(df, FEATURE_FILE, "w")
     lap_time("特徴量作成")
     
@@ -40,7 +40,6 @@ def main():
     # 推論
     result = inference_main(df, TRAIN_FEATURES, model, scaler)
     save_csv(result, RESULT_FILE, "w")
-
     lap_time("推論")
 
 
