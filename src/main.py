@@ -1,5 +1,5 @@
 from src.config.data_range import START_TIME, END_TIME
-from src.config.feature_config import RESAMPLE_INTERVAL, FEATURE_CONFIG, FEATURE_COLUMNS
+from src.config.feature_config import RESAMPLE_INTERVAL, FEATURE_CONFIG, TRAIN_FEATURES
 
 from src.util.lap_time import lap_time
 from src.util.save import save_csv
@@ -34,11 +34,11 @@ def main():
     
 
     # モデル学習
-    model, scaler = train_main(df, FEATURE_COLUMNS)
+    model, scaler = train_main(df, TRAIN_FEATURES)
     lap_time("モデル学習")
 
     # 推論
-    inference_main(df, model, scaler)
+    inference_main(df, TRAIN_FEATURES, model, scaler)
     lap_time("推論")
 
 

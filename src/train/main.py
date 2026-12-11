@@ -6,12 +6,11 @@ SCALER_FILE = "scaler.joblib"
 
 
 # jsonデータをDataFrameに変換し、欠損値を削除してCSVに保存する
-def main(df, feature_columns):
+def main(df, train_features):
 
-    model, scaler = train_model(df[feature_columns], "rbf", "scale", 0.05)
+    model, scaler = train_model(df[train_features], "rbf", "scale", 0.05)
     save_joblib(model, MODEL_FILE, scaler, SCALER_FILE)
     return model, scaler
-
 
 if __name__ == "__main__":
     main()

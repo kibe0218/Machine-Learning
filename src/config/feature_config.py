@@ -6,6 +6,7 @@ RESAMPLE_INTERVAL = "10s"
 ELAPSED_SECONDS = pd.Timedelta(RESAMPLE_INTERVAL).total_seconds()
 
 FEATURE_CONFIG = {
+    
     # 🌡️ 温度に関する特徴量
     "temp_diff": lambda df: df["outside_temp"] - df["inside_temp"],
     "temp_diff_abs": lambda df: df["temp_diff"].abs(),
@@ -32,5 +33,5 @@ FEATURE_CONFIG = {
     "inside_std_60m": lambda df: df["inside_temp"].rolling(window=360).std(),
 }
 
-FEATURE_COLUMNS = list(FEATURE_CONFIG.keys())
+TRAIN_FEATURES = list(FEATURE_CONFIG.keys())
 
