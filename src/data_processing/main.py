@@ -8,13 +8,16 @@ SAVE_FILE = "temperature_data.csv"
 # jsonデータをDataFrameに変換し、欠損値を削除してCSVに保存する
 def main(data):
 
-    df = convert_data(data, SENSOR_MAPPING)
-    if df.empty:
-        print("🔴 データ加工に失敗しました")
-        return
+    try:
+        df = convert_data(data, SENSOR_MAPPING)
+        df = clean_data(df, REQUIRED_COLUMN)
+        if df.empty:
+            print("🔴 データ加工に失敗しました")
+            raise
+    except Exception as e:
+        print(f"🔴 変換に失敗しました: {e}")
+        raise
     
-    df = clean_data(df, REQUIRED_COLUMN)
-
     return df
 
 

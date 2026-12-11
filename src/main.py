@@ -38,7 +38,9 @@ def main():
     lap_time("モデル学習")
 
     # 推論
-    inference_main(df, TRAIN_FEATURES, model, scaler)
+    result = inference_main(df, TRAIN_FEATURES, model, scaler)
+    save_csv(result, RESULT_FILE, "w")
+
     lap_time("推論")
 
 

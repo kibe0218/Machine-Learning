@@ -7,7 +7,7 @@ def main(df, RESAMPLE_INTERVAL, FEATURE_CONFIG):
         df = create_feature(df, RESAMPLE_INTERVAL, FEATURE_CONFIG)
     except Exception as e:
         print(f"🔴 特徴量作成に失敗しました: {e}")
-        return None
+        raise
 
     return df
 
