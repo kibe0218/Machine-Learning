@@ -16,11 +16,7 @@ def main(data):
     df = clean_data(df, REQUIRED_COLUMN)
 
     save_csv(df, SAVE_FILE, "w")
-
-    print(f"🟡 API取得件数: {len(data)}件")
-    print(df.head(3))
-    print(df.tail(3))
-
+    
     return df
 
 

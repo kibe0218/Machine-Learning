@@ -8,7 +8,10 @@ SAVE_FILE = "feature_data.csv"
 def main(df):
 
     df = create_feature(df, RESAMPLE_INTERVAL, FEATURE_CONFIG)
+
     save_csv(df, SAVE_FILE, "w")
+    
+    return df
 
 if __name__ == "__main__":
     main()

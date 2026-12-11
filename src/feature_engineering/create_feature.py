@@ -24,13 +24,13 @@ def create_feature(df, resample_interval, feature_config):
         df[feature_name] = calculation(df)
 
     # 🧹 欠損値のあるデータを削除
-    feature_columns = [
+    all_feature_columns = [
         name for name in feature_config
         if name != "elapsed_seconds"
     ]
 
     before_count = len(df)
-    df = df.dropna(subset=feature_columns).copy()
+    df = df.dropna(subset=all_feature_columns).copy()
 
     removed_count = before_count - len(df)
 
