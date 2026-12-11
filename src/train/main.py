@@ -10,8 +10,8 @@ SCALER_FILE = "scaler.joblib"
 def main(df):
 
     model, scaler = train_model(df[FEATURE_COLUMNS], "rbf", "scale", 0.05)
-
     save_joblib(model, MODEL_FILE, scaler, SCALER_FILE)
+    return model, scaler
 
 
 if __name__ == "__main__":

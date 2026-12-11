@@ -1,10 +1,6 @@
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import OneClassSVM
 
-LOAD_FILE = "feature_data.csv"
-MODEL_FILE = "ocsvm_model.joblib"
-SCALER_FILE = "scaler.joblib"
-
 
 def train_model(columns, kernel, gamma, nu):
 
