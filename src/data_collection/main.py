@@ -1,4 +1,3 @@
-from src.feature_engineering.create_feature import create_feature
 from src.config.URL import API_URL 
 from src.data_collection.fetch_data import fetch_data
 
