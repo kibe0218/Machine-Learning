@@ -1,4 +1,4 @@
-# 求められている情報
+#
 REQUIRED_COLUMN = [
     "timestamp",
     "outside_temp",

@@ -73,4 +73,4 @@ FEATURE_CONFIG = {
     ),
 }
 
-TRAIN_FEATURES = list(FEATURE_CONFIG.keys())
+TRAIN_FEATURES = ["inside_rate"]

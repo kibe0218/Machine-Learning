@@ -5,10 +5,10 @@ SCALER_FILE = "scaler.joblib"
 
 
 # jsonデータをDataFrameに変換し、欠損値を削除してCSVに保存する
-def main(df, train_features):
+def main(df, train_features, kernel, gamma, nu):
 
     try:
-        model, scaler = train_model(df[train_features], "rbf", "scale", 0.05)
+        model, scaler = train_model(df[train_features], kernel, gamma, nu)
     except Exception as e:
         print(f"🔴 学習に失敗しました: {e}")
         raise

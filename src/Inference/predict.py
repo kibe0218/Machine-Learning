@@ -13,4 +13,9 @@ def predict_data(df, feature_columns, model, scaler):
     )
     df["decision_score"] = scores
 
+    # 🟡 判定スコアの確認
+    print(f"🟡 スコア最小値: {scores.min():.6f}")
+    print(f"🟡 スコア最大値: {scores.max():.6f}")
+    print(f"🟡 スコア平均値: {scores.mean():.6f}")
+
     return df

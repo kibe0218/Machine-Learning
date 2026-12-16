@@ -14,13 +14,14 @@ RESULT_FILE = "result.csv"
 def training(train_features, traindata_ranges, testdata_ranges):
 
     df = load_csv(FEATURE_FILE)
-
+    # 🟡 データ間隔の確認
+    print(df["timestamp"].diff().value_counts().head(10))
     # モデル学習
     print("****学習開始****")
     train_df = extract_time_range(df, traindata_ranges)
-    model, scaler = train_main(train_df, train_features)
+    model, scaler = train_main(train_df, train_features, "rbf", "scale", 0.05)
     lap_time("モデル学習")
-    
+
     # 推論
     print("****推論開始****")
     inference_df = extract_time_range(df, testdata_ranges)
