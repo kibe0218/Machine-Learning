@@ -20,7 +20,7 @@ def training(train_features, traindata_ranges, testdata_ranges):
     train_df = extract_time_range(df, traindata_ranges)
     model, scaler = train_main(train_df, train_features)
     lap_time("モデル学習")
-
+    
     # 推論
     print("****推論開始****")
     inference_df = extract_time_range(df, testdata_ranges)
