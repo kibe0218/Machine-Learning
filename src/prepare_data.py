@@ -10,10 +10,7 @@ from src.feature_engineering.main import main as feature_main
 
 FEATURE_FILE = "feature_data.csv"
 
-
-
 def prepare_data(resample_interval, start_time, end_time):
-
 
     # データ収集
     data = fetch_main(start_time, end_time)

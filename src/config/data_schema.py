@@ -1,4 +1,3 @@
-#
 REQUIRED_COLUMN = [
     "timestamp",
     "outside_temp",
