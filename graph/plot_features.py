@@ -1,6 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import math
+from src.config.data_range import DATA_RANGES
 
 from pathlib import Path
 
@@ -13,6 +14,27 @@ df = pd.read_csv(CSV_PATH)
 
 # ⏰ 時刻を日時型に変換
 df["timestamp"] = pd.to_datetime(df["timestamp"])
+
+# 📊 DATA_RANGESに含まれる期間のデータだけを抽出
+extracted_data = []
+
+for start_time, end_time in DATA_RANGES:
+
+    start_time = pd.to_datetime(start_time)
+    end_time = pd.to_datetime(end_time)
+
+    range_df = df[
+        (df["timestamp"] >= start_time) &
+        (df["timestamp"] <= end_time)
+    ]
+
+    extracted_data.append(range_df)
+
+# 📊 抽出したデータを結合
+df = pd.concat(extracted_data, ignore_index=True)
+
+# ⏰ 時刻順に並び替え
+df = df.sort_values("timestamp").reset_index(drop=True)
 
 # 📊 グラフにする特徴量を取得
 feature_columns = [
@@ -58,7 +80,7 @@ for window_index in range(window_count):
         )
 
         ax.set_title(column)
-        ax.set_xlabel("時刻")
+        ax.set_xlabel("time")
         ax.set_ylabel(column)
         ax.legend()
         ax.grid(True)

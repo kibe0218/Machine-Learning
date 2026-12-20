@@ -73,4 +73,15 @@ FEATURE_CONFIG = {
     ),
 }
 
-TRAIN_FEATURES = ["inside_rate"]
+TRAIN_FEATURES = [
+    "inside_heating_rate", 
+    "inside_acceleration",
+    "inside_std_5m",
+    "inside_std_10m",
+    "inside_std_30m",
+    "inside_std_60m",
+    "inside_range_5m",
+    "inside_range_10m", 
+    "inside_rate_mean_5m",
+    "inside_rate_mean_10m"
+]
