@@ -25,11 +25,11 @@ def training(train_features, traindata_ranges, testdata_ranges, train_parameters
         train_df = extract_time_range(df, traindata_ranges)
         model, scaler = train_main(train_df, train_features, kernel, gamma, nu)
 
-        for i, test_ranges in enumerate(testdata_ranges):
-            inference_df = extract_time_range(df, test_ranges)
+        for name, testdata_range in testdata_ranges.items():
+            inference_df = extract_time_range(df, testdata_range)
             result = inference_main(inference_df, train_features, model, scaler)
 
-            summary_df = summarize_results(result, kernel, gamma, nu, i)
+            summary_df = summarize_results(result, kernel, gamma, nu, name)
             summary_results.append(summary_df)
 
     summary_results = combination_normal(summary_results)

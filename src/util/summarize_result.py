@@ -1,6 +1,6 @@
 import pandas as pd
 
-def summarize_results(result, kernel, gamma, nu, i):
+def summarize_results(result, kernel, gamma, nu, name):
 
     normal_count = int((result["prediction"] == 1).sum())
     anomaly_count = int((result["prediction"] == -1).sum())
@@ -14,9 +14,8 @@ def summarize_results(result, kernel, gamma, nu, i):
     print(f"判定データ件数: {total_count}")
     print(f"正常判定: {normal_count}件 ({normal_rate:.2f}%)")
     print(f"異常判定: {anomaly_count}件 ({anomaly_rate:.2f}%)")
-
     df = pd.DataFrame([{
-        "i": i,
+        "name": name,
         "kernel": kernel,
         "gamma": gamma,
         "nu": nu,
